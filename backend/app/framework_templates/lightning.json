@@ -1,0 +1,32 @@
+{
+  "id": "lightning",
+  "display_name": "PyTorch Lightning",
+  "job_type": "training",
+  "description": "PyTorch Lightning training. Add a MetricsCallback that emits JSON to stdout.",
+  "default_command": "python {script_path} --config {config_path}",
+  "config_schema": {
+    "type": "object",
+    "title": "Lightning Training Config",
+    "properties": {
+      "script_path": { "type": "string", "title": "Script Path", "default": "train.py" },
+      "max_epochs": { "type": "integer", "title": "Max Epochs", "default": 10 },
+      "batch_size": { "type": "integer", "title": "Batch Size", "default": 32 },
+      "learning_rate": { "type": "number", "title": "Learning Rate", "default": 1e-3 },
+      "accelerator": {
+        "type": "string",
+        "title": "Accelerator",
+        "enum": ["auto", "cpu", "gpu", "tpu"],
+        "default": "auto"
+      },
+      "devices": { "type": "integer", "title": "Devices", "default": 1 },
+      "precision": {
+        "type": "string",
+        "title": "Precision",
+        "enum": ["32", "16-mixed", "bf16-mixed"],
+        "default": "32"
+      },
+      "output_dir": { "type": "string", "title": "Output Directory", "default": "./outputs" }
+    },
+    "required": ["script_path"]
+  }
+}

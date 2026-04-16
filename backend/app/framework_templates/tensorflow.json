@@ -1,0 +1,26 @@
+{
+  "id": "tensorflow",
+  "display_name": "TensorFlow / Keras",
+  "job_type": "training",
+  "description": "TensorFlow/Keras training. Use a Lambda callback to emit JSON metrics to stdout.",
+  "default_command": "python {script_path} --config {config_path}",
+  "config_schema": {
+    "type": "object",
+    "title": "TensorFlow Training Config",
+    "properties": {
+      "script_path": { "type": "string", "title": "Script Path", "default": "train.py" },
+      "epochs": { "type": "integer", "title": "Epochs", "default": 10 },
+      "batch_size": { "type": "integer", "title": "Batch Size", "default": 32 },
+      "learning_rate": { "type": "number", "title": "Learning Rate", "default": 1e-3 },
+      "optimizer": {
+        "type": "string",
+        "title": "Optimizer",
+        "enum": ["adam", "sgd", "rmsprop", "adamw"],
+        "default": "adam"
+      },
+      "mixed_precision": { "type": "boolean", "title": "Mixed Precision (float16)", "default": false },
+      "output_dir": { "type": "string", "title": "Output Directory", "default": "./outputs" }
+    },
+    "required": ["script_path"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "pytorch",
+  "display_name": "PyTorch",
+  "job_type": "training",
+  "description": "Custom PyTorch training loop. Script should emit JSON lines to stdout.",
+  "default_command": "python {script_path} --config {config_path}",
+  "config_schema": {
+    "type": "object",
+    "title": "PyTorch Training Config",
+    "properties": {
+      "script_path": {
+        "type": "string",
+        "title": "Script Path",
+        "description": "Remote path to training script",
+        "default": "train.py"
+      },
+      "epochs": { "type": "integer", "title": "Epochs", "default": 10 },
+      "batch_size": { "type": "integer", "title": "Batch Size", "default": 32 },
+      "learning_rate": { "type": "number", "title": "Learning Rate", "default": 0.001 },
+      "optimizer": {
+        "type": "string",
+        "title": "Optimizer",
+        "enum": ["adam", "sgd", "adamw"],
+        "default": "adam"
+      },
+      "device": {
+        "type": "string",
+        "title": "Device",
+        "enum": ["auto", "cpu", "cuda", "mps"],
+        "default": "auto"
+      },
+      "output_dir": { "type": "string", "title": "Output Directory", "default": "./outputs" },
+      "seed": { "type": "integer", "title": "Random Seed", "default": 42 }
+    },
+    "required": ["script_path"]
+  }
+}

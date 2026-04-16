@@ -1,0 +1,27 @@
+{
+  "id": "sklearn",
+  "display_name": "Scikit-learn",
+  "job_type": "training",
+  "description": "Scikit-learn model training and evaluation. Script emits final metrics as JSON to stdout.",
+  "default_command": "python {script_path} --config {config_path}",
+  "config_schema": {
+    "type": "object",
+    "title": "Scikit-learn Training Config",
+    "properties": {
+      "script_path": { "type": "string", "title": "Script Path", "default": "train.py" },
+      "model_type": {
+        "type": "string",
+        "title": "Model Type",
+        "enum": ["random_forest", "gradient_boosting", "svm", "logistic_regression", "linear_regression", "xgboost"],
+        "default": "random_forest"
+      },
+      "data_path": { "type": "string", "title": "Data Path", "default": "./data/train.csv" },
+      "test_size": { "type": "number", "title": "Test Split Ratio", "default": 0.2 },
+      "cv_folds": { "type": "integer", "title": "Cross-Validation Folds", "default": 5 },
+      "n_estimators": { "type": "integer", "title": "N Estimators (tree models)", "default": 100 },
+      "random_state": { "type": "integer", "title": "Random State", "default": 42 },
+      "output_dir": { "type": "string", "title": "Output Directory", "default": "./outputs" }
+    },
+    "required": ["script_path", "data_path"]
+  }
+}

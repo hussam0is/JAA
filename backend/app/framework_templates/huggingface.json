@@ -1,0 +1,26 @@
+{
+  "id": "huggingface",
+  "display_name": "HuggingFace Transformers",
+  "job_type": "training",
+  "description": "HuggingFace Trainer fine-tuning. The Trainer auto-logs metrics; add a PrinterCallback for JSON stdout.",
+  "default_command": "python {script_path} --config {config_path}",
+  "config_schema": {
+    "type": "object",
+    "title": "HuggingFace Training Config",
+    "properties": {
+      "script_path": { "type": "string", "title": "Script Path", "default": "train.py" },
+      "model_name_or_path": { "type": "string", "title": "Base Model", "default": "bert-base-uncased" },
+      "num_train_epochs": { "type": "number", "title": "Epochs", "default": 3 },
+      "per_device_train_batch_size": { "type": "integer", "title": "Train Batch Size (per device)", "default": 8 },
+      "per_device_eval_batch_size": { "type": "integer", "title": "Eval Batch Size (per device)", "default": 8 },
+      "learning_rate": { "type": "number", "title": "Learning Rate", "default": 5e-5 },
+      "warmup_steps": { "type": "integer", "title": "Warmup Steps", "default": 500 },
+      "weight_decay": { "type": "number", "title": "Weight Decay", "default": 0.01 },
+      "fp16": { "type": "boolean", "title": "FP16 Training", "default": false },
+      "bf16": { "type": "boolean", "title": "BF16 Training", "default": false },
+      "output_dir": { "type": "string", "title": "Output Directory", "default": "./outputs" },
+      "logging_steps": { "type": "integer", "title": "Log Every N Steps", "default": 10 }
+    },
+    "required": ["script_path", "model_name_or_path"]
+  }
+}
